@@ -4,7 +4,9 @@ Companion code and proof certificates for
 
 > B. Sanchez, *Exact Bounds and Graph-State Constructions for Qutrit Stabilizer Codes and Stabilizer AME States* (2026, manuscript).
 
-**Pinned release:** [v1.0.1](https://github.com/Brsanch/qutrit-stabilizer-ame/releases/tag/v1.0.1). The two large CNF+LRAT bundles are attached to that release as assets (they are too large for git); `scripts/fetch_certificates.sh` downloads them and checks their SHA-256 sums.
+**Archival DOI (Zenodo, v1.0.1 + LRAT bundles):** [10.5281/zenodo.24600109](https://doi.org/10.5281/zenodo.24600109) (all versions: `10.5281/zenodo.24600108`).
+
+**Pinned release:** [v1.0.1](https://github.com/Brsanch/qutrit-stabilizer-ame/releases/tag/v1.0.1). The two large CNF+LRAT bundles are included in the Zenodo archive and attached to that GitHub release as assets (they are too large for git); `scripts/fetch_certificates.sh` downloads them and checks their SHA-256 sums.
 
 ## Results the code supports
 
