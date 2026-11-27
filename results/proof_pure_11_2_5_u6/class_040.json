@@ -1,0 +1,14 @@
+{
+  "u": 6,
+  "idx": 40,
+  "mode": "orbit_split",
+  "aut_order": 648,
+  "n_orbits": 44,
+  "verified_unsat": true,
+  "found_sat": false,
+  "counts": {
+    "UNSAT_2A_VERIFIED": 44
+  },
+  "elapsed_s": 5.047684192657471,
+  "total_lrat_s": 2.779506206512451
+}

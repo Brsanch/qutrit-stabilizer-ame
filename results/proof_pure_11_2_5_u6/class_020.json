@@ -1,0 +1,12 @@
+{
+  "u": 6,
+  "idx": 20,
+  "mode": "whole_2a",
+  "verified_unsat": true,
+  "found_sat": false,
+  "status": "UNSAT_2A_VERIFIED",
+  "elapsed_s": 0.07702970504760742,
+  "lrat_s": 0.016270160675048828,
+  "vars": 7968,
+  "clauses": 35949
+}

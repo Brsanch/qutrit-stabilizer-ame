@@ -1,0 +1,13 @@
+{
+  "u": 6,
+  "idx": 49,
+  "mode": "exact_c_bitset",
+  "aut_order": 576,
+  "n_orbits": 36,
+  "use_stab": true,
+  "verified_unsat": true,
+  "found_sat": false,
+  "total_y2a": 0,
+  "total_wt1": 0,
+  "elapsed_s": 0.327
+}

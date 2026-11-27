@@ -1,0 +1,18 @@
+{
+  "status": "UNSAT_VERIFIED",
+  "d": 8,
+  "n_w": 956,
+  "n_reps": 67,
+  "nodes": 245712160,
+  "cliques_zerosum": 546,
+  "y_g0_valid": 16,
+  "y_pass_coset": 9,
+  "bx_checked": 9,
+  "bx_lrat_verified": 9,
+  "lrat_time_s": 0.3,
+  "n_sat": 0,
+  "witness": null,
+  "elapsed_s": 55.809,
+  "cls_idx": 15,
+  "d_g0": 3
+}

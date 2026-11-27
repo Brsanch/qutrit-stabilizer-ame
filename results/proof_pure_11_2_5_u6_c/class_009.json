@@ -1,0 +1,11 @@
+{
+  "u": 6,
+  "idx": 9,
+  "mode": "analytic",
+  "verified_unsat": true,
+  "found_sat": false,
+  "n_orbits": 0,
+  "total_y2a": 0,
+  "total_wt1": 0,
+  "elapsed_s": 0.0
+}

@@ -1,0 +1,27 @@
+[project]
+name = "qecc-exact-bounds"
+version = "1.0.0"
+description = "Exact bounds and graph-state constructions for qutrit stabilizer codes and stabilizer AME states"
+authors = [{name = "Bryan Sanchez"}]
+license = {text = "MIT"}
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.13",
+    "sympy>=1.13",
+    "ortools>=9.11",
+    "highspy>=1.7",
+    "python-sat>=1.8",
+    "cvxpy>=1.5",
+    "clarabel>=0.9",
+    "pynauty>=2.8",
+    "pytest>=8.0",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

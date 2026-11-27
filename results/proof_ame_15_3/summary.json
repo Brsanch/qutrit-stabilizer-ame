@@ -1,0 +1,44 @@
+{
+  "target": "[[15, 0, 8]]_3 = stabilizer AME(15, 3)",
+  "stage1": {
+    "n": 15,
+    "d": 8,
+    "A_unique": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      12870,
+      40040,
+      216216,
+      851760,
+      2134860,
+      4052160,
+      4587480,
+      2453520
+    ],
+    "A_d_equals_2_comb": true,
+    "u_ge_dplus1_farkas": "FARKAS_VERIFIED",
+    "farkas_rhs_neg": true,
+    "farkas_nnz": 12
+  },
+  "sanity": {
+    "ame_9_3_sat_classes": 3,
+    "ame_9_3_total_classes": 4,
+    "ame_11_3_unsat_classes": 6,
+    "ame_11_3_bx_lrat": 20056
+  },
+  "total_classes": 22,
+  "all_unsat_verified": true,
+  "total_nodes": 6336885258,
+  "total_y_g0_valid": 379,
+  "total_y_pass_coset": 155,
+  "total_bx_checked": 155,
+  "total_bx_lrat_verified": 155,
+  "total_lrat_time_s": 4.817,
+  "wall_time_s": 716.51
+}

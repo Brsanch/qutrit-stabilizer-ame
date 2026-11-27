@@ -1,0 +1,44 @@
+# Python & compiled binaries
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.dylib
+*.so
+*.o
+*.egg-info/
+build/
+dist/
+
+# LaTeX build artifacts
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+
+# Manuscript: kept local until the author decides to publish it with the repository
+paper/
+
+# Large proof bundles: published as GitHub release assets (see scripts/fetch_certificates.sh);
+# their SHA-256 sums are tracked in results/certificates/SHA256SUMS
+results/certificates/*.tar.xz
+
+# Raw LRAT outputs from on-demand regeneration (several GB)
+*.lrat
+*.drat
+results/**/lrat/
+
+# Local working notes, reviews, downloaded tables, and exploratory scratch scripts
+scratch/
+reviews/
+.licenses/
+docs/
+scripts/probe_*.py
+scripts/bench_*.py
+scripts/search_*.py
+results/grassl_13_6_4_q3.npy
+results/qutrit_lc_cache_11_1_5_t6_r5.npz
+results/found_*.npz
+.DS_Store

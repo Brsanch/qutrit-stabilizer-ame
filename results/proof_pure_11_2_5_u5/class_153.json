@@ -1,0 +1,13 @@
+{
+  "u": 5,
+  "idx": 153,
+  "mode": "monolithic_full_su",
+  "aut_order": 24,
+  "verified_unsat": true,
+  "found_sat": false,
+  "status": "UNSAT_2A_VERIFIED",
+  "elapsed_s": 200.24007177352905,
+  "lrat_s": 10.981523036956787,
+  "vars": 7726,
+  "clauses": 34371
+}

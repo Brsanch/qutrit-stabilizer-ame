@@ -1,0 +1,9 @@
+{
+  "u": 6,
+  "idx": 6,
+  "mode": "analytic",
+  "verified_unsat": true,
+  "found_sat": false,
+  "status": "UNSAT_ANALYTIC",
+  "elapsed_s": 0.0
+}
