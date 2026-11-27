@@ -3,7 +3,7 @@
 # into results/certificates/ and check them against results/certificates/SHA256SUMS.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-TAG="${1:-v1.0.0}"
+TAG="${1:-v1.0.1}"
 BASE="https://github.com/Brsanch/qutrit-stabilizer-ame/releases/download/${TAG}"
 mkdir -p results/certificates
 for f in subcase4b_lrat.tar.xz ame_15_3_bx_lrat.tar.xz; do

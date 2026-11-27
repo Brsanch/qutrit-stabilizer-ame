@@ -82,6 +82,20 @@ def main() -> None:
         cls7_d3=cls7_mats,
         d7=d7_vals,
     )
+    print("=== 4. (t=7, r=2) LC classification & exact symplectic mass check (Subcase 4B) ===")
+    d7_r2 = enumerate_self_orthogonal_qutrit_classes(7, 2)
+    cls7_r2 = d7_r2[2]
+    mass72, exp72 = verify_symplectic_mass_formula(cls7_r2, 7, 2)
+    assert mass72 == exp72 == 158_866_282_120, f"Mass mismatch for (7,2): {mass72} != {exp72}"
+    sub4b_idxs = []
+    for idx, G in enumerate(cls7_r2):
+        cws = all_codewords(G)
+        wts = np.count_nonzero(cws[1:, :7] | cws[1:, 7:], axis=1)
+        if int(wts.min()) >= 4 and int(np.sum(wts == 4)) in (2, 4):
+            sub4b_idxs.append(idx)
+    assert sub4b_idxs == [40, 41, 42, 43, 44, 45, 46, 47, 49, 50, 51, 53, 54, 55], f"Unexpected 4B indices: {sub4b_idxs}"
+    print(f"  (7, 2): {len(cls7_r2)} classes (14 Subcase-4B with a1=a2=a3=0, a4 in {{2,4}}), mass={mass72:,} == {exp72:,} (EXACT)")
+
     print(f"Saved caches and verified all exact symplectic mass formulas in {time.time() - t0:.2f}s.")
 
 

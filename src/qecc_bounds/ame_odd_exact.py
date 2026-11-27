@@ -313,6 +313,103 @@ def verify_ame_witness(G_full: np.ndarray, d: int) -> bool:
     return min_wt == d
 
 
+def build_ame_bx_cnf(
+    G0_rref: np.ndarray,
+    free_cols: list[int],
+    Y_free: np.ndarray,
+    d: int,
+    *,
+    cws: np.ndarray | None = None,
+    proj_c_all: list[tuple[tuple[int, ...], tuple[int, ...], int, list[int]]] | None = None,
+) -> tuple[F3CNFBuilder, list[list[Any]], bool]:
+    """Build the exact B_X SAT CNF for fixed (G0_rref, Y_free) of [[2d - 1, 0, d]]_3.
+
+    Returns (cnf, BX_trits, dead_analytic).
+    """
+    t = d - 1
+    u = d
+    g0_size = 3 ** t
+    if cws is None:
+        _, coords, _, _, _ = _f3_tables(t)
+        cws = (coords.astype(np.int16) @ G0_rref.astype(np.int16)) % 3
+    if proj_c_all is None:
+        proj_c_all = []
+        for c in itertools.product((0, 1, 2), repeat=t):
+            if not any(c) or next(x for x in c if x != 0) != 1:
+                continue
+            cu = (-sum(c)) % 3
+            zv = c + (cu,)
+            zw = sum(1 for x in zv if x != 0)
+            z0_idx = [j for j in range(u) if zv[j] == 0]
+            proj_c_all.append((c, zv, zw, z0_idx))
+
+    Y_full = np.zeros((t, 2 * t), dtype=np.int16)
+    for b in range(t):
+        for ic, col in enumerate(free_cols):
+            Y_full[b, col] = int(Y_free[b, ic])
+    Y_gram = (Y_full[:, :t] @ Y_full[:, t:].T - Y_full[:, t:] @ Y_full[:, :t].T) % 3
+    AX_all = np.zeros((g0_size, u), dtype=np.int8)
+    AX_all[:, :t] = (-(cws[:, :t] @ Y_full[:, t:].T - cws[:, t:] @ Y_full[:, :t].T)) % 3
+
+    cnf = F3CNFBuilder()
+    BX = [[cnf.CONST[0]] * u for _ in range(t)]
+    for a in range(t):
+        for b in range(a + 1, t):
+            tr = cnf.CONST[0] if (a == 0 and b == 1) else cnf.new_trit()
+            BX[a][b] = tr
+            sh = int(Y_gram[a, b])
+            BX[b][a] = cnf.add(tr, cnf.CONST[sh]) if sh else tr
+
+    dead_analytic = False
+    for c, zv, zw, z0_idx in proj_c_all:
+        max_wt_t = d - 1 - zw
+        if max_wt_t <= 0:
+            continue
+        cy_f = np.zeros(2 * t, dtype=np.int16)
+        for b in range(t):
+            if c[b]:
+                cy_f = (cy_f + c[b] * Y_full[b]) % 3
+        sum_c = (cws + cy_f[None, :]) % 3
+        wts = np.count_nonzero(sum_c[:, :t] | sum_c[:, t:], axis=1)
+        low_idxs = np.flatnonzero(wts <= max_wt_t)
+        if len(low_idxs) == 0:
+            continue
+        cBX = {
+            j: (
+                cnf.CONST[0]
+                if j == u - 1
+                else cnf.lincomb([(c[b], BX[b][j]) for b in range(t) if c[b] and b != j])
+            )
+            for j in z0_idx
+        }
+        for gi in low_idxs:
+            wt_t = int(wts[gi])
+            forb_k = wt_t + 1
+            if forb_k > len(z0_idx):
+                continue
+            if forb_k == 1:
+                dead_analytic = True
+                break
+            for sub in itertools.combinations(z0_idx, forb_k):
+                for val in (0, 1, 2):
+                    cl = []
+                    skip = False
+                    for j in sub:
+                        need = (val - int(AX_all[gi, j])) % 3
+                        if j == u - 1:
+                            if need != 0:
+                                skip = True
+                                break
+                        else:
+                            cl.append(-cBX[j][need])
+                    if not skip:
+                        cnf.add_clause(cl)
+        if dead_analytic:
+            break
+
+    return cnf, BX, dead_analytic
+
+
 def solve_ame_odd_class(
     G0: np.ndarray,
     d: int,
@@ -323,6 +420,8 @@ def solve_ame_odd_class(
     max_sols: int = 250_000,
     dump_lrat_dir: Path | None = None,
     dump_prefix: str = "",
+    collect_surviving: bool = False,
+    skip_sat: bool = False,
 ) -> dict[str, Any]:
     """Solve one self-dual [[d-1, 0, >=ceil(d/3)]]_3 LC class G0 for [[2d-1, 0, d]]_3.
 
@@ -443,6 +542,7 @@ def solve_ame_odd_class(
     n_bx_lrat_verified = 0
     lrat_time_s = 0.0
     sat_witnesses: list[np.ndarray] = []
+    surviving_records: list[dict[str, Any]] = []
 
     for s_i in range(n_y_g0):
         sel = sols[s_i * d : (s_i + 1) * d]
@@ -457,75 +557,23 @@ def solve_ame_odd_class(
                 continue
         n_pass_coset += 1
 
-        # Exact BX SAT on (t*(t-1)/2 - 1) trits (with exact 3x LC shear BX[0, 1] = 0!)
-        Y_full = np.zeros((t, 2 * t), dtype=np.int16)
-        for b in range(t):
-            for ic, col in enumerate(free_cols):
-                Y_full[b, col] = int(Y_free[b, ic])
-        Y_gram = (Y_full[:, :t] @ Y_full[:, t:].T - Y_full[:, t:] @ Y_full[:, :t].T) % 3
-        AX_all = np.zeros((g0_size, u), dtype=np.int8)
-        AX_all[:, :t] = (-(cws[:, :t] @ Y_full[:, t:].T - cws[:, t:] @ Y_full[:, :t].T)) % 3
-
-        cnf = F3CNFBuilder()
-        BX = [[cnf.CONST[0]] * u for _ in range(t)]
-        for a in range(t):
-            for b in range(a + 1, t):
-                tr = cnf.CONST[0] if (a == 0 and b == 1) else cnf.new_trit()
-                BX[a][b] = tr
-                sh = int(Y_gram[a, b])
-                BX[b][a] = cnf.add(tr, cnf.CONST[sh]) if sh else tr
-
-        dead_analytic = False
-        for c, zv, zw, z0_idx in proj_c_all:
-            max_wt_t = d - 1 - zw
-            if max_wt_t <= 0:
-                continue
-            cy_f = np.zeros(2 * t, dtype=np.int16)
-            for b in range(t):
-                if c[b]:
-                    cy_f = (cy_f + c[b] * Y_full[b]) % 3
-            sum_c = (cws + cy_f[None, :]) % 3
-            wts = np.count_nonzero(sum_c[:, :t] | sum_c[:, t:], axis=1)
-            low_idxs = np.flatnonzero(wts <= max_wt_t)
-            if len(low_idxs) == 0:
-                continue
-            cBX = {
-                j: (
-                    cnf.CONST[0]
-                    if j == u - 1
-                    else cnf.lincomb([(c[b], BX[b][j]) for b in range(t) if c[b] and b != j])
-                )
-                for j in z0_idx
-            }
-            for gi in low_idxs:
-                wt_t = int(wts[gi])
-                forb_k = wt_t + 1
-                if forb_k > len(z0_idx):
-                    continue
-                if forb_k == 1:
-                    dead_analytic = True
-                    break
-                for sub in itertools.combinations(z0_idx, forb_k):
-                    for val in (0, 1, 2):
-                        cl = []
-                        skip = False
-                        for j in sub:
-                            need = (val - int(AX_all[gi, j])) % 3
-                            if j == u - 1:
-                                if need != 0:
-                                    skip = True
-                                    break
-                            else:
-                                cl.append(-cBX[j][need])
-                        if not skip:
-                            cnf.add_clause(cl)
-            if dead_analytic:
-                break
-
+        cnf, BX, dead_analytic = build_ame_bx_cnf(
+            G0_rref, free_cols, Y_free, d, cws=cws, proj_c_all=proj_c_all
+        )
         if dead_analytic:
             continue
 
         n_bx_checked += 1
+        if collect_surviving:
+            surviving_records.append(
+                {
+                    "sol_idx": int(s_i),
+                    "w_dual_basis": cws[w_ids[sel]].astype(int).tolist(),
+                    "Y_free": Y_free.astype(int).tolist(),
+                }
+            )
+        if skip_sat:
+            continue
         if verify_lrat:
             with tempfile.TemporaryDirectory() as td:
                 cnf_p = Path(td) / "bx.cnf"
@@ -572,7 +620,7 @@ def solve_ame_odd_class(
                         break
 
     status = "SAT" if sat_witnesses else ("UNSAT_VERIFIED" if verify_lrat else "UNSAT")
-    return {
+    out: dict[str, Any] = {
         "status": status,
         "d": d,
         "n_w": N,
@@ -588,3 +636,6 @@ def solve_ame_odd_class(
         "witness": sat_witnesses[0].tolist() if sat_witnesses else None,
         "elapsed_s": round(time.time() - t0, 3),
     }
+    if collect_surviving:
+        out["surviving_y"] = surviving_records
+    return out

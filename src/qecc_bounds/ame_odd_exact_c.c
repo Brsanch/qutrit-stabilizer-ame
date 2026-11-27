@@ -15,7 +15,7 @@
  *          - Pairwise (i < j): wt(w_i + w_j) >= d - 2 AND wt(w_i - w_j) >= d - 2.
  *          - Triples (i < j < k): wt(w_i +- w_j +- w_k) >= d - 3.
  *
- * Symmetry breaking (sound; see paper Sections 4-5 and Appendix A):
+ * Symmetry breaking (sound; see paper Section 4 and Appendix A):
  *   H = Aut(G_0) x {-I} acts on the N signed weight-(d-1) codewords of G_0,
  *   preserving weights and zero-sum. Taking (g*, m*) minimizing the index
  *   i0 = g*(w^{(m*)}) forces i0 in orbit_reps and orbit_min[i_k] >= i0 for all

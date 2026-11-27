@@ -125,6 +125,13 @@ def test_terwilliger_q3_planted_witness_and_sdp() -> None:
     assert check_blocks_psd(7, 9, y7, comp=True) > -1e-9
     assert check_joint_2x2_psd(7, 9, x7, w7, z7) > -1e-9
 
+    # 3. Known-UNSAT validation: Terwilliger SDP detects infeasibility on nonexistent parameters
+    for (n_u, k_u, d_u) in [(4, 2, 3), (6, 2, 4), (10, 2, 5)]:
+        res_u = solve_qutrit_terwilliger_sdp(n_u, k_u, d_u)
+        assert res_u.feasible is False and res_u.status == "infeasible", (
+            f"Expected infeasible SDP on [[{n_u},{k_u},{d_u}]]_3, got {res_u}"
+        )
+
 
 def test_impure_11_2_5_farkas_and_lrat_spot_checks() -> None:
     """Spot-check exact Farkas certificates for u=2,3,4 and lrat-check on Subcase 4B class #53."""

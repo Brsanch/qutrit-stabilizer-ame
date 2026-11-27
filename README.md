@@ -4,7 +4,7 @@ Companion code and proof certificates for
 
 > B. Sanchez, *Exact Bounds and Graph-State Constructions for Qutrit Stabilizer Codes and Stabilizer AME States* (2026, manuscript).
 
-**Pinned release:** [v1.0.0](https://github.com/Brsanch/qutrit-stabilizer-ame/releases/tag/v1.0.0). The two large CNF+LRAT bundles are attached to that release as assets (they are too large for git); `scripts/fetch_certificates.sh` downloads them and checks their SHA-256 sums.
+**Pinned release:** [v1.0.1](https://github.com/Brsanch/qutrit-stabilizer-ame/releases/tag/v1.0.1). The two large CNF+LRAT bundles are attached to that release as assets (they are too large for git); `scripts/fetch_certificates.sh` downloads them and checks their SHA-256 sums.
 
 ## Results the code supports
 
@@ -23,13 +23,14 @@ PYTHON=.venv/bin/python bash scripts/verify_all.sh
 `verify_all.sh` fetches the release assets, then re-checks:
 
 - both `[[15, 0, 7]]_3` witnesses over all `3^15` codewords;
+- the `(7, 2)` symplectic mass formula (`76` classes, exact mass `158,866,282,120`) and dynamic derivation of the `14` Subcase-4B classes;
 - all 29 archived integer Farkas duals in exact integer arithmetic (no LP solver);
-- all 164 archived CNF+LRAT proofs (9 for Subcase 4B, 155 for the `AME(15, 3)` `B_X` step) with **both** `lrat-check` and the formally verified checker `cake_lpr`;
+- all 164 archived CNF+LRAT proofs (9 for Subcase 4B, 155 for the `AME(15, 3)` `B_X` step) with **both** `lrat-check` and the formally verified checker `cake_lpr`, including byte-exact CNF regeneration against the problem encoders and decoding/gluing re-verification of all `1,872` blocked Subcase-4B supercodes;
 - every saved proof checkpoint;
 - the Table 4 diagnostics;
 - the 14-test suite.
 
-It fails loudly if `cake_lpr` or `lrat-check` is missing. The log of our run is `results/certificates/audit_log_20261127.txt`.
+It fails loudly if `cake_lpr` or `lrat-check` is missing. The verification log is recorded in `results/certificates/audit_log_20261127.txt`.
 
 Measured time: **231 s wall** on an Apple M-series Mac Studio under heavy unrelated load. That breaks down as about 40 s for the certificate audit, 77 s for Table 4 and 107 s for the tests.
 
@@ -41,7 +42,7 @@ This step **re-checks archived artefacts. It does not regenerate them.** In part
 - `lrat-check`: from [drat-trim](https://github.com/marijnheule/drat-trim).
 - `cake_lpr`: from [tanyongkiam/cake_lpr](https://github.com/tanyongkiam/cake_lpr). Run `make` in that repo; it builds the shipped `cake_lpr_arm8.S` (ARMv8) or `cake_lpr.S` (x64).
 
-Each is looked up on `PATH`, then in `~/.local/bin`; `CAKE_LPR_BIN` overrides the `cake_lpr` path. Our audit used cake_lpr commit `033aad53d173`.
+Each is looked up on `PATH`, then in `~/.local/bin`; `CAKE_LPR_BIN` overrides the `cake_lpr` path. The audit used `cake_lpr` commit `033aad53d173`.
 
 ## Full regeneration
 
@@ -51,7 +52,7 @@ Timings are from the archived checkpoints on the same machine. Per-class times a
 
 | Step | Command | Time |
 |---|---|---|
-| LC caches + exact mass-formula checks for (5,3), (6,4), (6,5) | `PYTHONPATH=src python3 scripts/build_and_verify_lc_caches.py` | about 3.5 min |
+| LC caches + exact mass-formula checks for (5,3), (6,4), (6,5), (7,2) | `PYTHONPATH=src python3 scripts/build_and_verify_lc_caches.py` | about 3.5 min |
 | Export and check the Farkas duals + 164 CNF+LRAT proofs | `PYTHONPATH=src python3 scripts/export_certificates.py --workers 6` | minutes |
 | Thm 1, impure `u in {1,2,3,4}` and `u >= 7` | `PYTHONPATH=src python3 scripts/verify_impure_11_2_5.py` | 150 s, 1 core |
 | Thm 1, pure `u = 6`: 14 analytic + 39 LRAT classes (writes `results/proof_pure_11_2_5_u6/`; resumable) | `PYTHONPATH=src python3 scripts/prove_pure_11_2_5_orbits.py --u 6 --workers 6 --save-lrat` | 4,888 s summed over the 63 checkpoints, including the 10 bitset classes (799 s of it LRAT checking) |
@@ -70,9 +71,9 @@ The smallest-TCB parts are the archived Farkas duals, which are checked in exact
 - the two C enumerators;
 - the MDS-arc and gluing enumerators;
 - `pynauty`;
-- the external classifications of Ball–Gamboa–Lavrauw and Danielsen.
+- the external classification of additive MDS codes over `F_9` by Ball–Gamboa–Lavrauw (2023). (Danielsen's 2012 length-7 classification serves as an independent cross-check rather than part of the TCB.)
 
-See Section 6 of the paper.
+See Section 7 of the paper.
 
 ## Layout
 

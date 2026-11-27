@@ -285,16 +285,61 @@ def export_subcase4b_lrat(out_tar: Path, cake_bin: str | None) -> None:
 
 
 def _ame_worker(args):
-    idx, G0_list, dump_dir_str = args
+    idx, G0_list, dump_dir_str, skip_sat = args
     G0 = np.array(G0_list, dtype=np.uint8)
     load_ame_odd_lib()
     return idx, solve_ame_odd_class(
-        G0, 8, use_aut=True, verify_lrat=True, stop_on_sat=False,
-        dump_lrat_dir=Path(dump_dir_str), dump_prefix=f"cls_{idx:02d}_",
+        G0,
+        8,
+        use_aut=True,
+        verify_lrat=not skip_sat,
+        stop_on_sat=False,
+        dump_lrat_dir=Path(dump_dir_str) if dump_dir_str else None,
+        dump_prefix=f"cls_{idx:02d}_",
+        collect_surviving=True,
+        skip_sat=skip_sat,
     )
 
 
-def export_ame15_lrat(out_tar: Path, workers: int, cake_bin: str | None) -> None:
+def export_ame15_surviving_y(out_json_gz: Path, workers: int) -> None:
+    """Export the exact 155 surviving (cls_idx, sol_idx, w_dual_basis, Y_free) records for AME(15, 3)."""
+    t0 = time.time()
+    d7 = np.load("results/qutrit_lc_cache_14_0_7.npz")["cls7_d3"]
+    surv_idxs = [
+        idx
+        for idx in range(22)
+        if json.loads(Path(f"results/proof_ame_15_3/cls_{idx:02d}.json").read_text())["bx_checked"] > 0
+    ]
+    assert len(surv_idxs) == 11
+    load_ame_odd_lib()
+    all_recs = []
+    with ProcessPoolExecutor(max_workers=workers) as ex:
+        futs = [ex.submit(_ame_worker, (idx, d7[idx].tolist(), "", True)) for idx in surv_idxs]
+        for fut in as_completed(futs):
+            idx, res = fut.result()
+            for r in res["surviving_y"]:
+                all_recs.append(
+                    {
+                        "stem": f"cls_{idx:02d}_y{r['sol_idx']:03d}",
+                        "cls_idx": idx,
+                        "sol_idx": r["sol_idx"],
+                        "w_dual_basis": r["w_dual_basis"],
+                        "Y_free": r["Y_free"],
+                    }
+                )
+    all_recs.sort(key=lambda r: (r["cls_idx"], r["sol_idx"]))
+    assert len(all_recs) == 155
+    out_json_gz.parent.mkdir(parents=True, exist_ok=True)
+    with gzip.open(out_json_gz, "wt", encoding="utf-8") as f:
+        json.dump({"count": len(all_recs), "records": all_recs}, f)
+    print(
+        f"[AME-Y] Exported 155 surviving AME(15,3) dual-basis/Y records -> {out_json_gz} "
+        f"({out_json_gz.stat().st_size/1024:.1f} KB, {time.time()-t0:.1f}s)",
+        flush=True,
+    )
+
+
+def export_ame15_lrat(out_tar: Path, out_y_gz: Path, workers: int, cake_bin: str | None) -> None:
     t0 = time.time()
     d7 = np.load("results/qutrit_lc_cache_14_0_7.npz")["cls7_d3"]
     # Only the 11 classes with bx_checked > 0 need to export CNF+LRAT proofs
@@ -309,13 +354,28 @@ def export_ame15_lrat(out_tar: Path, workers: int, cake_bin: str | None) -> None
         td_p = Path(td)
         load_ame_odd_lib()
         tot_lrat = 0
+        all_recs = []
         with ProcessPoolExecutor(max_workers=workers) as ex:
-            futs = [ex.submit(_ame_worker, (idx, d7[idx].tolist(), str(td_p))) for idx in surv_idxs]
+            futs = [ex.submit(_ame_worker, (idx, d7[idx].tolist(), str(td_p), False)) for idx in surv_idxs]
             for fut in as_completed(futs):
                 idx, res = fut.result()
                 assert res["status"] == "UNSAT_VERIFIED" and res["n_sat"] == 0
                 tot_lrat += res["bx_lrat_verified"]
-        assert tot_lrat == 155
+                for r in res["surviving_y"]:
+                    all_recs.append(
+                        {
+                            "stem": f"cls_{idx:02d}_y{r['sol_idx']:03d}",
+                            "cls_idx": idx,
+                            "sol_idx": r["sol_idx"],
+                            "w_dual_basis": r["w_dual_basis"],
+                            "Y_free": r["Y_free"],
+                        }
+                    )
+        assert tot_lrat == 155 and len(all_recs) == 155
+        all_recs.sort(key=lambda r: (r["cls_idx"], r["sol_idx"]))
+        out_y_gz.parent.mkdir(parents=True, exist_ok=True)
+        with gzip.open(out_y_gz, "wt", encoding="utf-8") as f:
+            json.dump({"count": len(all_recs), "records": all_recs}, f)
 
         cnfs = sorted(td_p.glob("*.cnf"))
         assert len(cnfs) == 155
@@ -337,13 +397,22 @@ def export_ame15_lrat(out_tar: Path, workers: int, cake_bin: str | None) -> None
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--surviving-y-only", action="store_true", help="Export only results/certificates/ame_15_3_surviving_Y.json.gz")
     args = ap.parse_args()
+    cert_dir = Path("results/certificates")
+    if args.surviving_y_only:
+        export_ame15_surviving_y(cert_dir / "ame_15_3_surviving_Y.json.gz", args.workers)
+        return
     cake_bin = require_cake_lpr()
     print(f"Certificate exporter (lrat-check={LRAT_CHECK_BIN}, cake_lpr={cake_bin})", flush=True)
-    cert_dir = Path("results/certificates")
     export_farkas_29(cert_dir / "farkas_11_2_5.json.gz")
     export_subcase4b_lrat(cert_dir / "subcase4b_lrat.tar.xz", cake_bin)
-    export_ame15_lrat(cert_dir / "ame_15_3_bx_lrat.tar.xz", args.workers, cake_bin)
+    export_ame15_lrat(
+        cert_dir / "ame_15_3_bx_lrat.tar.xz",
+        cert_dir / "ame_15_3_surviving_Y.json.gz",
+        args.workers,
+        cake_bin,
+    )
 
 
 if __name__ == "__main__":
