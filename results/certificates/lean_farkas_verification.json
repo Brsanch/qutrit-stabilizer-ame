@@ -1,0 +1,578 @@
+{
+  "route": "qutrit-farkas-kernel-decide-lean",
+  "verdict": "verified_hit",
+  "date": "2026-11-27",
+  "lean_toolchain": "leanprover/lean4:v4.29.0",
+  "mathlib_dependency": false,
+  "source_file": "results/certificates/farkas_11_2_5.json.gz",
+  "source_sha256": "14d13609441adac446231686fdfa8e9a811f8d8fe6d180d6152463e90f0a89a4",
+  "proved_count": 29,
+  "total_count": 29,
+  "gate1": {
+    "largest_ops": {
+      "module": "QeccFarkas.Cert18_u4_rT4",
+      "n_vars": 64,
+      "active_eq": 28,
+      "active_ub": 3,
+      "ops": 2015,
+      "max_y_bits": 594,
+      "build_wall_s_throttled": 5.57,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    "largest_bitwidth": {
+      "module": "QeccFarkas.Cert11_u3_rT6",
+      "n_vars": 45,
+      "active_eq": 15,
+      "active_ub": 14,
+      "ops": 1334,
+      "max_y_bits": 766,
+      "build_wall_s_throttled": 4.336,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    }
+  },
+  "full_build": {
+    "command": "lakelock lake build",
+    "jobs": 33,
+    "core_wall_s_throttled": 3.684,
+    "full_wall_s_throttled": 14.394,
+    "audit_command": "lakelock lake env lean QeccFarkas/Audit.lean",
+    "axioms_all_31_theorems": [
+      "propext",
+      "Quot.sound"
+    ],
+    "zero_native_decide": true,
+    "zero_sorry": true,
+    "zero_ofReduceBool": true,
+    "zero_classical_choice": true
+  },
+  "certificates": [
+    {
+      "idx": 0,
+      "name": "u1_truncated_10_2_5_slr",
+      "module": "QeccFarkas.Cert00_u1_truncated_10_2_5_slr",
+      "kind": "slr_1d",
+      "n_vars": 11,
+      "active_eq": 6,
+      "total_eq": 7,
+      "active_ub": 1,
+      "total_ub": 17,
+      "d_act": 3359232,
+      "ops": 84,
+      "max_y_bits": 16,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "idx": 1,
+      "name": "u_ge7_A1_to_A6_zero",
+      "module": "QeccFarkas.Cert01_u_ge7_A1_to_A6_zero",
+      "kind": "slr_1d",
+      "n_vars": 12,
+      "active_eq": 12,
+      "total_eq": 13,
+      "active_ub": 1,
+      "total_ub": 19,
+      "d_act": 40310784,
+      "ops": 169,
+      "max_y_bits": 31,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "idx": 2,
+      "name": "u1_rT8_s0_hrx",
+      "module": "QeccFarkas.Cert02_u1_rT8_s0_hrx",
+      "kind": "s0_hrx",
+      "n_vars": 11,
+      "active_eq": 6,
+      "total_eq": 20,
+      "active_ub": 1,
+      "total_ub": 61,
+      "d_act": 6718464,
+      "ops": 84,
+      "max_y_bits": 15,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "idx": 3,
+      "name": "u2_rT7",
+      "module": "QeccFarkas.Cert03_u2_rT7",
+      "kind": "s0_hrx",
+      "n_vars": 30,
+      "active_eq": 13,
+      "total_eq": 37,
+      "active_ub": 4,
+      "total_ub": 98,
+      "d_act": 40310784,
+      "ops": 527,
+      "max_y_bits": 440,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "idx": 4,
+      "name": "u2_rT8",
+      "module": "QeccFarkas.Cert04_u2_rT8",
+      "kind": "s0_hrx",
+      "n_vars": 30,
+      "active_eq": 7,
+      "total_eq": 37,
+      "active_ub": 3,
+      "total_ub": 98,
+      "d_act": 6561,
+      "ops": 310,
+      "max_y_bits": 209,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "idx": 5,
+      "name": "u2_rT6_aS0_w1",
+      "module": "QeccFarkas.Cert05_u2_rT6_aS0_w1",
+      "kind": "s0_hrx",
+      "n_vars": 30,
+      "active_eq": 1,
+      "total_eq": 40,
+      "active_ub": 1,
+      "total_ub": 119,
+      "d_act": 1,
+      "ops": 62,
+      "max_y_bits": 1,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "idx": 6,
+      "name": "u2_rT6_aS0_w2",
+      "module": "QeccFarkas.Cert06_u2_rT6_aS0_w2",
+      "kind": "s0_hrx",
+      "n_vars": 30,
+      "active_eq": 5,
+      "total_eq": 40,
+      "active_ub": 1,
+      "total_ub": 119,
+      "d_act": 19683,
+      "ops": 186,
+      "max_y_bits": 7,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "idx": 7,
+      "name": "u2_rT6_aS0_w3",
+      "module": "QeccFarkas.Cert07_u2_rT6_aS0_w3",
+      "kind": "s0_hrx",
+      "n_vars": 30,
+      "active_eq": 5,
+      "total_eq": 40,
+      "active_ub": 1,
+      "total_ub": 119,
+      "d_act": 19683,
+      "ops": 186,
+      "max_y_bits": 7,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "idx": 8,
+      "name": "u2_rT6_aS0_w4",
+      "module": "QeccFarkas.Cert08_u2_rT6_aS0_w4",
+      "kind": "s0_hrx",
+      "n_vars": 30,
+      "active_eq": 5,
+      "total_eq": 40,
+      "active_ub": 1,
+      "total_ub": 119,
+      "d_act": 19683,
+      "ops": 186,
+      "max_y_bits": 7,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "idx": 9,
+      "name": "u2_rT6_aS0_w5",
+      "module": "QeccFarkas.Cert09_u2_rT6_aS0_w5",
+      "kind": "s0_hrx",
+      "n_vars": 30,
+      "active_eq": 5,
+      "total_eq": 40,
+      "active_ub": 1,
+      "total_ub": 119,
+      "d_act": 19683,
+      "ops": 186,
+      "max_y_bits": 7,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "idx": 10,
+      "name": "u3_rT5",
+      "module": "QeccFarkas.Cert10_u3_rT5",
+      "kind": "s0_hrx",
+      "n_vars": 45,
+      "active_eq": 11,
+      "total_eq": 62,
+      "active_ub": 0,
+      "total_ub": 154,
+      "d_act": 19683,
+      "ops": 506,
+      "max_y_bits": 22,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "idx": 11,
+      "name": "u3_rT6",
+      "module": "QeccFarkas.Cert11_u3_rT6",
+      "kind": "s0_hrx",
+      "n_vars": 45,
+      "active_eq": 15,
+      "total_eq": 62,
+      "active_ub": 14,
+      "total_ub": 154,
+      "d_act": 20155392,
+      "ops": 1334,
+      "max_y_bits": 766,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "idx": 12,
+      "name": "u3_rT7",
+      "module": "QeccFarkas.Cert12_u3_rT7",
+      "kind": "s0_hrx",
+      "n_vars": 45,
+      "active_eq": 13,
+      "total_eq": 62,
+      "active_ub": 6,
+      "total_ub": 154,
+      "d_act": 19683,
+      "ops": 874,
+      "max_y_bits": 369,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "idx": 13,
+      "name": "u3_rT4_aS0_w1",
+      "module": "QeccFarkas.Cert13_u3_rT4_aS0_w1",
+      "kind": "s0_hrx",
+      "n_vars": 45,
+      "active_eq": 1,
+      "total_eq": 67,
+      "active_ub": 1,
+      "total_ub": 173,
+      "d_act": 1,
+      "ops": 92,
+      "max_y_bits": 1,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "idx": 14,
+      "name": "u3_rT4_aS0_w2",
+      "module": "QeccFarkas.Cert14_u3_rT4_aS0_w2",
+      "kind": "s0_hrx",
+      "n_vars": 45,
+      "active_eq": 1,
+      "total_eq": 67,
+      "active_ub": 1,
+      "total_ub": 173,
+      "d_act": 1,
+      "ops": 92,
+      "max_y_bits": 1,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "idx": 15,
+      "name": "u3_rT4_aS0_w3_ge2",
+      "module": "QeccFarkas.Cert15_u3_rT4_aS0_w3_ge2",
+      "kind": "s0_hrx",
+      "n_vars": 45,
+      "active_eq": 18,
+      "total_eq": 67,
+      "active_ub": 1,
+      "total_ub": 173,
+      "d_act": 19683,
+      "ops": 874,
+      "max_y_bits": 30,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "idx": 16,
+      "name": "u3_rT4_aS0_w4_ge2",
+      "module": "QeccFarkas.Cert16_u3_rT4_aS0_w4_ge2",
+      "kind": "s0_hrx",
+      "n_vars": 45,
+      "active_eq": 17,
+      "total_eq": 67,
+      "active_ub": 2,
+      "total_ub": 173,
+      "d_act": 40310784,
+      "ops": 874,
+      "max_y_bits": 32,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "idx": 17,
+      "name": "u4_rT3",
+      "module": "QeccFarkas.Cert17_u4_rT3",
+      "kind": "s0_hrx",
+      "n_vars": 64,
+      "active_eq": 29,
+      "total_eq": 112,
+      "active_ub": 0,
+      "total_ub": 241,
+      "d_act": 19683,
+      "ops": 1885,
+      "max_y_bits": 28,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "idx": 18,
+      "name": "u4_rT4",
+      "module": "QeccFarkas.Cert18_u4_rT4",
+      "kind": "s0_hrx",
+      "n_vars": 64,
+      "active_eq": 28,
+      "total_eq": 112,
+      "active_ub": 3,
+      "total_ub": 241,
+      "d_act": 40310784,
+      "ops": 2015,
+      "max_y_bits": 594,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "idx": 19,
+      "name": "u4_rT5",
+      "module": "QeccFarkas.Cert19_u4_rT5",
+      "kind": "s0_hrx",
+      "n_vars": 64,
+      "active_eq": 22,
+      "total_eq": 112,
+      "active_ub": 6,
+      "total_ub": 241,
+      "d_act": 19683,
+      "ops": 1820,
+      "max_y_bits": 572,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "idx": 20,
+      "name": "u4_rT6",
+      "module": "QeccFarkas.Cert20_u4_rT6",
+      "kind": "s0_hrx",
+      "n_vars": 64,
+      "active_eq": 18,
+      "total_eq": 112,
+      "active_ub": 7,
+      "total_ub": 241,
+      "d_act": 19683,
+      "ops": 1625,
+      "max_y_bits": 490,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "idx": 21,
+      "name": "u4_rT2_aS0_w1",
+      "module": "QeccFarkas.Cert21_u4_rT2_aS0_w1",
+      "kind": "s0_hrx",
+      "n_vars": 64,
+      "active_eq": 1,
+      "total_eq": 120,
+      "active_ub": 1,
+      "total_ub": 258,
+      "d_act": 1,
+      "ops": 130,
+      "max_y_bits": 1,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "idx": 22,
+      "name": "u4_rT2_aS0_w2",
+      "module": "QeccFarkas.Cert22_u4_rT2_aS0_w2",
+      "kind": "s0_hrx",
+      "n_vars": 64,
+      "active_eq": 1,
+      "total_eq": 120,
+      "active_ub": 1,
+      "total_ub": 258,
+      "d_act": 1,
+      "ops": 130,
+      "max_y_bits": 1,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "idx": 23,
+      "name": "u4_rT2_aS0_w3",
+      "module": "QeccFarkas.Cert23_u4_rT2_aS0_w3",
+      "kind": "s0_hrx",
+      "n_vars": 64,
+      "active_eq": 1,
+      "total_eq": 120,
+      "active_ub": 1,
+      "total_ub": 258,
+      "d_act": 1,
+      "ops": 130,
+      "max_y_bits": 1,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "idx": 24,
+      "name": "u4_rT2_aS0_w4_ge6",
+      "module": "QeccFarkas.Cert24_u4_rT2_aS0_w4_ge6",
+      "kind": "s0_hrx",
+      "n_vars": 64,
+      "active_eq": 24,
+      "total_eq": 120,
+      "active_ub": 1,
+      "total_ub": 258,
+      "d_act": 19683,
+      "ops": 1625,
+      "max_y_bits": 31,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "idx": 25,
+      "name": "u4_4b_cls49",
+      "module": "QeccFarkas.Cert25_u4_4b_cls49",
+      "kind": "s0_hrx",
+      "n_vars": 64,
+      "active_eq": 19,
+      "total_eq": 127,
+      "active_ub": 0,
+      "total_ub": 257,
+      "d_act": 19683,
+      "ops": 1235,
+      "max_y_bits": 10,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "idx": 26,
+      "name": "u4_4b_cls40",
+      "module": "QeccFarkas.Cert26_u4_4b_cls40",
+      "kind": "s0_hrx",
+      "n_vars": 64,
+      "active_eq": 19,
+      "total_eq": 127,
+      "active_ub": 0,
+      "total_ub": 257,
+      "d_act": 19683,
+      "ops": 1235,
+      "max_y_bits": 10,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "idx": 27,
+      "name": "u4_4b_cls46",
+      "module": "QeccFarkas.Cert27_u4_4b_cls46",
+      "kind": "s0_hrx",
+      "n_vars": 64,
+      "active_eq": 18,
+      "total_eq": 127,
+      "active_ub": 0,
+      "total_ub": 257,
+      "d_act": 19683,
+      "ops": 1170,
+      "max_y_bits": 15,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "idx": 28,
+      "name": "u4_4b_cls43_54",
+      "module": "QeccFarkas.Cert28_u4_4b_cls43_54",
+      "kind": "s0_hrx",
+      "n_vars": 64,
+      "active_eq": 19,
+      "total_eq": 127,
+      "active_ub": 0,
+      "total_ub": 257,
+      "d_act": 19683,
+      "ops": 1235,
+      "max_y_bits": 14,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    }
+  ]
+}
