@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it using the metadata below."
+type: software
+title: "Exact Bounds and Graph-State Constructions for Qutrit Stabilizer Codes and Stabilizer AME States"
+abstract: "Preprint. Not peer reviewed. This paper establishes three exact results for qutrit (q = 3) quantum stabilizer codes and stabilizer absolutely maximally entangled (AME) states, resolving two open cells in Grassl's code table and completing the classification of stabilizer qutrit AME states for all lengths n ≥ 2. It proves that no [[11, 2, 5]]_3 qutrit stabilizer code exists, neither pure nor impure, so the maximum distance is exactly 4; that no stabilizer AME(15, 3) state ([[15, 0, 8]]_3 code) exists, and therefore a stabilizer AME(n, 3) state exists for n ≥ 2 if and only if n is in {2, 3, 4, 5, 6, 7, 9, 10}; and it constructs two local-Clifford-inequivalent Z_5-symmetric [[15, 0, 7]]_3 graph states, closing [[15, 0]]_3 from both sides to exact distance 7."
+authors:
+  - family-names: Sanchez
+    given-names: Bryan
+    orcid: "https://orcid.org/0009-0000-6080-5407"
+    affiliation: "Independent Researcher"
+doi: "10.5281/zenodo.24603361"
+license: MIT
+repository-code: "https://github.com/Brsanch/qutrit-stabilizer-ame"
+preferred-citation:
+  type: article
+  title: "Exact Bounds and Graph-State Constructions for Qutrit Stabilizer Codes and Stabilizer AME States"
+  authors:
+    - family-names: Sanchez
+      given-names: Bryan
+      orcid: "https://orcid.org/0009-0000-6080-5407"
+      affiliation: "Independent Researcher"
+  year: 2026
+  doi: "10.5281/zenodo.24603361"
+  url: "https://doi.org/10.5281/zenodo.24603361"
+  notes: "Preprint. Not peer reviewed."
