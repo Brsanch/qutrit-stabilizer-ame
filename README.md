@@ -2,9 +2,9 @@
 
 Companion code and proof certificates for
 
-> B. Sanchez, *Exact Bounds and Graph-State Constructions for Qutrit Stabilizer Codes and Stabilizer AME States* (2026, manuscript).
+> B. Sanchez, *Exact Bounds and Graph-State Constructions for Qutrit Stabilizer Codes and Stabilizer AME States* (2026). Preprint, [doi:10.5281/zenodo.24603361](https://doi.org/10.5281/zenodo.24603361).
 
-**Preprint. Not peer reviewed.**
+**Preprint.**
 
 **Archival DOI (Zenodo, v1.0.1 + LRAT bundles):** [10.5281/zenodo.24600109](https://doi.org/10.5281/zenodo.24600109) (all versions: `10.5281/zenodo.24600108`).
 
