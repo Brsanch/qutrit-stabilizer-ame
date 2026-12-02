@@ -10,6 +10,8 @@ Companion code and proof certificates for
 
 **Pinned release:** [v1.0.1](https://github.com/Brsanch/qutrit-stabilizer-ame/releases/tag/v1.0.1). The two large CNF+LRAT bundles are included in the Zenodo archive and attached to that GitHub release as assets (they are too large for git); `scripts/fetch_certificates.sh` downloads them and checks their SHA-256 sums.
 
+**Data in CertBounds:** the bounds in this repository are also tracked, with their certificate status, as cells and per-paper claims in [CertBounds](https://brsanch.github.io/certbounds/) ([scorecard for this paper](https://brsanch.github.io/certbounds/papers/doi/10.5281/zenodo.24603361/), [source](https://github.com/Brsanch/certbounds)).
+
 ## Results the code supports
 
 1. **No `[[11, 2, 5]]_3` stabilizer code exists** (pure or impure), so `d_max([[11, 2]]_3) = 4`.
